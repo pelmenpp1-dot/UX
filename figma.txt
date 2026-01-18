@@ -1,0 +1,394 @@
+весь текст с фигмы Исследование и дизайн:
+
+
+P
+Dispečer
+S
+Vodič
+Primárna persona
+Sekundárny používateľ
+
+
+
+
+Otvoriť dashboard monitorovania
+Na mape sa zobrazia všetky dopravné prostriedky s farebnou indikáciou stavu (zelená/žltá/červená).
+Začať jazdu
+Na palubnom displeji sa zobrazí zjednodušené rozhranie s aktuálnou úrovňou bezpečnosti (%).
+
+Kliknúť na ikonu sklápacieho vozidla so žltým indikátorom
+Otvorí sa panel s podrobnými informáciami: 3D-model s animáciou náklonu, graf zmeny uhla náklonu, údaje o vodičovi.
+Prudko otočiť volantom
+Tablet vibruje, zaznie hlasové varovanie, obrazovka na 3 sekundy zobrazí: „Štýl jazdy: Agresívny️“
+
+Aktivovať hlasovú komunikáciu pri červenom indikátore
+Nadviazané zvukové spojenie s vodičom, automaticky odoslané varovanie do systému.
+Ukončiť jazdu
+Aplikácia zobrazí súhrnnú štatistiku: prejdenú vzdialenosť, percento bezpečnosti, počet bonusov a zoznam manévrov s farebnou indikáciou
+
+
+
+
+Vyžiadať správu o incidente
+Systém vygeneroval PDF-správu s grafmi, časovými značkami a odporúčaniami.
+Vyžiadať správu o incidente
+Systém vygeneroval PDF-správu s grafmi, časovými značkami a odporúčaniami.
+Navrhnúť zrozumiteľnú vizualizáciu
+Prispôsobiť rozhranie rôznym zariadeniam
+
+Preskúmať scenáre použitia
+Premyslieť reakciu systému
+P
+S
+Dispečer
+
+Vodič
+
+
+Primárna persona
+Sekundárny používateľ
+
+
+Zobraziť históriu jázd
+Otvorí sa obrazovka s grafmi zlepšenia štýlu jazdy za týždeň/mesiac.
+Rola:
+
+Rola:
+
+
+Vypracovať spôsob zobrazovania údajov o náklone v troch osiach (klesanie, náklon dopredu/dozadu), tak aby boli informácie rýchlo vnímateľné. Porovnať možnosti: 3D model vozidla, klasický indikátor náklonu, farebné varovné signály.
+Odborník, ktorý diaľkovo monitoruje niekoľko dopravných prostriedkov v reálnom čase.
+Priamy operátor dopravného prostriedku, ktorý môže dostávať spätnú väzbu o svojom jazdení.
+Určiť, komu a v akej situácii sú potrebné informácie o náklone. Čo musí v danom momente pochopiť vodič, operátor alebo inžinier. Toto vytvára základ pre návrh používateľského rozhrania.
+Určiť, ako presne bude systém upozorňovať používateľa na nebezpečný náklon. Použiť zvukové signály, vibrácie smartfónu a vizuálne upozornenia. Rozhranie by malo pomáhať predchádzať kritickým situáciám.
+Vytvoriť dve verzie: pre smartfón — iba kľúčové parametre a upozornenia, pre stolnú riadiacu konzolu — podrobné grafy a históriu meraní. Zabezpečiť pohodlnú prácu na akomkoľvek displeji.
+Kontext použitia:
+Kontext použitia:
+Oblasť - Telematika a monitorovanie bezpečnosti dopravy.
+Zameranie - Diaľkové sledovanie priestorovej polohy a dynamiky dopravných prostriedkov v reálnom čase.
+Kľúčové aspekty domény - Práca s dátovými tokmi zo snímačov IMU (inerciálnych meracích modulov), ktoré zaznamenávajú: Uhlové orientácie: náklon do strán (kren), náklon dopredu/dozadu (tangáž), rotáciu okolo zvislej osi (otáčanie / ry...).
+Pracuje za počítačom v dispečerskom centre alebo kancelárii.
+Súčasne sleduje desiatky alebo stovky jednotiek techniky na digitálnej mape.
+Používa webové rozhranie alebo desktopovú aplikáciu.
+Nachádza sa v kabíne vozidla, sústredený na cestu.
+Interaguje s mobilnou aplikáciou alebo palubným displejom krátkymi pohľadmi a útržkami pozornosti.
+Používa rozhranie v podmienkach vysokej kognitívnej záťaže.
+Dashboard dispečera  • Horná časť: logo, vyhľadávanie, ikony nastavení a odhlásenia  • Dve stĺpce:             • Vľavo: štatistika (vozidlá online, kritické, upozornenia) + farebné kruhy stavov             • Vpravo: mapa s dopravnými prostriedkami (mriežka farebných kruhov)  • Dole:             • Vľavo: zoznam posledných udalostí             • Vpravo: aktívne poplachy s tlačidlami akcií
+Detaily dopravného prostriedku  • Horná časť: tlačidlo späť, názov vozidla, ikony tlače a obnovy  • Dve stĺpce:             • Vľavo: základné informácie (ŠPZ, vodič, stav, telefón)             • Vpravo: zjednodušená 3D vizualizácia náklonu  • Dole: graf zmeny uhla náklonu + filtre obdobia
+Mobilné rozhranie vodiča  • Horná časť: názov vozidla, stav batérie, čas  • Centrum: veľký blok stavu jazdy (percento, hodnotenie)  • Panel rýchleho prístupu: 3 tlačidlá (štatistika, trasa, detaily)  • Zoznam posledných udalostí jazdy  • Dve tlačidlá akcií dole: núdzové volanie a komunikácia
+Potrebnosti a ciele:
+Potrebnosti a ciele:
+№
+Zdroj
+Názov
+Odkaz
+Telematika je technológia prenosu údajov zo senzorov na vzdialené servery na monitorovanie a riadenie. V našom prípade ide o údaje zo senzorov vozidla.
+IMU (Inertial Measurement Unit) je inerciálna meracia jednotka. Kombinácia akcelerometra, gyroskopu a niekedy magnetometra. Je zdrojom surových dát pre náš systém.
+Priestorová orientácia:
+Roll (náklon) je rotácia okolo pozdĺžnej osi (náklony doľava-doprava).
+Pitch (tangáž) je rotácia okolo priečnej osi (pohyb dopredu-dozadu).
+Yaw (vybočenie) je rotácia okolo vertikálnej osi (otáčanie doľava-doprava).
+Okamžité odhalenie problémov: Rýchlo vidieť na mape alebo v zozname vozidlo, ktoré vykonáva nebezpečné manévre (prudké otáčky, náklony).
+Kontrola bezpečnosti: Predísť haváriám a prevráteniu špeciálnej techniky (sypače, žeriavy) spôsobenému prekročením kritického uhla náklonu.
+Efektívnosť práce: Získať informácie bez potreby hlboko analyzovať každý automobil. Rozhranie by malo poskytovať signály „zelená/žltá/červená“.
+Analýza a reportovanie: Mať prístup k histórii a grafom náklonu konkrétneho vozidla na rozbor incidentov.
+Minimálne rozptýlenie od cesty: Dostávať spätnú väzbu hmatom (vibrácie) alebo zvukom, nie cez zložité vizuálne prvky.
+Korekcia štýlu jazdy: Pochopiť, že konkrétny manéver (napr. prudká zákruta) bol označený ako „nebezpečný“.
+Jednoduchosť a zrozumiteľnosť: Vidieť jednoduché a jasné hodnotenie svojej jazdy (napr. „95 bodov“ alebo „Štýl jazdy: Ekonomický“) bez potreby interpretovať zložité grafy.
+Kontextová pomoc: Získať nápovedu, ako situáciu napraviť (napr. „Znížte rýchlosť pred zákrutou“), ale len ak je to bezpečné.
+1
+MDPI / PubMed Central
+Smartphone MEMS Accelerometer and Gyroscope Measurement
+
+Smartphone MEMS Accelerometer and Gy...
+Embedding various sensors with powerful computi...
+pmc.ncbi.nlm.nih.gov
+Select market sector - Race Technology Ltd - Automotive Technical Excellence
+2
+SciELO
+Acceleration Measurements Using Smartphone Sensors: Dealing with the Equivalence Principle
+
+Snímač paliva je dôležitý súvisiaci senzor. Jeho hodnoty v kombinácii s údajmi o náklone sa využívajú na detekciu krádeží paliva.
+CAN zbernica je interná sieť vozidla, cez ktorú sa získavajú údaje z väčšiny senzorov vrátane IMU. 
+Telematická jednotka (black box) je zariadenie vo vozidle, ktoré zbiera údaje zo zbernice CAN a zo senzorov a prenáša ich na server.
+Ako to funguje:
+• Architektúra: Monolitická aplikácia s modulárnou štruktúrou
+• Zdroj dát: Priamy prístup k Android Sensor API
+• Vizualizácia: Každý senzor je umiestnený v samostatnej karte
+
+Funkcie:
+• Záložka „Inclinometer“ zobrazuje roll, pitch a yaw
+• Kalibrácia senzorov
+• Export dát do CSV súboru
+• Jednoduché rozhranie s digitálnymi hodnotami a analógovými stupnicami
+
+Technologický stack: Java/Android SDK, knižnice na grafy
+Ako to funguje:
+• Architektúra: Mikroslužbová SaaS platforma
+• Tok dát:
+Telematická jednotka → GSM sieť → TCP server
+Spracovanie protokolov (Wialon IPS, GPRS)
+Ukladanie do databázy
+Zobrazenie vo webovom rozhraní
+
+Vizualizácia náklonu:
+• Samostatný widget „Senzor náklonu“
+• Farebná indikácia (zelená/žltá/červená)
+• História zmien vo forme grafu
+• Integrácia: REST API pre externé systémy
+
+Technologický stack: C++, JavaScript, PostgreSQL, Google Maps API
+Telematics platform and software for fleet management solutions
+Ako to funguje:
+• Hardvér: Externý datalogger s profesionálnym IMU
+• Softvér: Desktop aplikácia na analýzu
+• Funkcie: frekvencia 1000 Hz, synchronizácia s GPS
+
+Vizualizácia:
+• 3D trajektória pohybu vozidla
+• Prekrytie dát na videu
+• Analýza rollu v zákrutách s väzbou na čas kola
+
+Technologický stack: C++, DirectX, vlastný hardvér
+Establishing a secure connection ...
+race-technology.com
+scielo.br
+Vlastník produktu
+Discover Wialon, a fleet management platform, and explore its key...
+wialon.com
+Strategický vedúci, zodpovedný za hodnotu a ziskovosť produktu pre podnikanie.
+3
+MDPI
+Experimental Evaluation of Smartphone Accelerometer and Low-Cost Dual Frequency GNSS Sensors for Deformation Monitoring
+
+Hlavné zameranie vytvoriť úspešný produkt, ktorý vyrieši trhové problémy a prinesie komerčný prínos.
+https:​​/​/www​.mdpi​.com​/1424​-8220​/21​/23​/7946
+4
+MDPI / PubMed Central
+Suitability of MEMS Accelerometers for Condition Monitoring
+
+Suitability of MEMS Accelerometers for Co...
+Náš produkt nezbiera údaje znova, ale rieši problém ich interpretácie. Pridávame vrstvu intuitívnej vizualizácie, ktorá:
+
+Premieňa údaje na pochopenie: Čísla sa menia na zrozumiteľné vizuálne prvky (3D model, inklinometer).
+
+Znižuje nároky na odbornosť: Aj menej skúsený dispečer vie rýchlo vyhodnotiť kritickosť situácie.
+
+Zrýchľuje rozhodovanie: Vizuálne signály mozog spracováva rýchlejšie než text.
+
+Umožňuje proaktívny monitoring: Dispečer vidí nebezpečné manévre v reálnom čase, nielen reaguje na alarmy.
+With increasing demands for wireless sensing...
+pmc.ncbi.nlm.nih.gov
+Komercializácia a monetizácia
+
+Cieľ:
+Vytvoriť platenú službu pre B2B klientov (logistické spoločnosti, poisťovne, správcov vozových parkov).
+
+Metriky:
+Počet predplatiteľov služby.
+Priemerný výnos na jedného klienta (ARPU).
+Zníženie prevádzkových nákladov klientov vďaka zníženiu počtu nehôd a spotreby paliva.
+Konkurenčná výhoda a pozicionovanie
+
+Cieľ:
+Uviesť na trh jedinečnú ponuku, ktorá sa odlišuje od bežných GPS monitorovacích systémov.
+
+Metriky:
+Zmienky o unikátnej funkcii (vizualizácia náklonu) v marketingových materiáloch a v spätnej väzbe zákazníkov.
+Rast povedomia na trhu o produkte ako o „riešení pre bezpečnosť, nie len sledovanie“.
+5
+MDPI
+Application of MEMS Accelerometers in Dynamic Vibration Measurement in Vehicles
+
+https:​​/​/www​.mdpi​.com​/2072​-666X​/14​/5​/923
+Physics Toolbox Sensor Suite - Apps on Google Play
+https:​​/​/www​.liskeforensics​.com​/shared​/media​/blog​/24...
+Record, display, and export data from your smartphone's internal sensors.
+6
+Elsevier / ScienceDirect
+A Study on Human Activity Recognition Using Accelerometer Data from Smartphones
+
+play.google.com
+https:​​/​/www​.sciencedirect​.com​/science​/article​/pii​/S1877050914008643​?via​=​ihub
+Zber údajov: Telematická jednotka číta hodnoty IMU a ďalších senzorov.
+
+Prenos: Údaje sa odosielajú na server cez mobilné siete (GPRS, 4G/5G).
+
+Spracovanie a upozornenia: Serverová logika analyzuje dátové toky. Pri prekročení prahových hodnôt (napr. náklon > 15°) systém vytvorí textové alebo hlasové upozornenie pre dispečera.
+
+Vizualizácia (obmedzená): Na paneloch sa zobrazuje poloha na mape a výpis udalostí. Chýba celistvý a intuitívny obraz situácie.
+Quantifying Cognitive Load of Emergency...
+7
+Google LLC
+Bluetooth Permissions | Connectivity
+
+https:​​/​/developer​.android​.com​/develop​/connectivity​/bluetooth​/bt​-permissions
+AEDR Journal - https://www.aedrjournal.org
+aedrjournal.org
+Zdroj dát a realita - Senzory IMU, GPS a snímač paliva sú primárne zdroje informácií o správaní vozidla. Ich údaje nemusia byť vždy presné ani synchronizované, preto systém musí pracovať s oneskoreniami a šumom.
+CAN zbernica ako informačná diaľnica - Vozidlo má viac dát, než by človek chcel vidieť. CAN zbernica všetko prenáša do telematickej jednotky, ktorá rozhoduje, čo stojí za odoslanie ďalej.
+8
+Google LLC
+Bluetooth Overview | Connectivity
+
+https:​​/​/developer​.android​.com​/develop​/connectivity​/bluetooth
+Rozvoj produktu a cestovná mapa (roadmapa)
+
+Cieľ:
+Určiť priority vo vývoji na základe hodnoty pre biznis a zákazníkov.
+
+Metriky:
+Úspešné nasadenie a spustenie MVP (Minimálne životaschopného produktu) v termíne.
+Zapojenie a lojalita zákazníkov
+
+Cieľ:
+Zvýšiť hodnotu produktu pre existujúcich klientov s cieľom minimalizovať odchod (churn).
+
+Metriky:
+Zvýšenie Lifetime Value (LTV) zákazníka.
+Zníženie miery odchodu zákazníkov (Churn Rate).
+Kritérium
+Physics Toolbox
+Wialon
+RaceTechnology
+Cieľ
+Vzdelávanie a testovanie
+Monitorovanie vozového parku
+Profesionálny motosport
+9
+Microsoft Docs
+Serial Port Profile (SPP): Bluetooth API for Windows (Win32, UWP)
+
+Bluetooth developer FAQ - UWP applications
+Kognitívna záťaž: Dispečer musí premeniť čísla („náklon: 25°“) na reálnu situáciu („nákladné auto sa môže prevrátiť“). To vyžaduje skúsenosti a spomaľuje reakciu.
+
+Nedostatok kontextu: Upozornenie „nebezpečný náklon“ neukazuje, či išlo o pokus o odčerpanie paliva, začiatok prevrátenia alebo len strmý svah.
+
+Oneskorená reakcia: Textové upozornenia sú menej nápadné než vizuálne signály na mape alebo 3D modeli.
+
+Zložité vyšetrovanie incidentov: Na pochopenie situácie treba analyzovať logy a údaje z viacerých senzorov, namiesto vizuálnej rekonštrukcie udalosti.
+This article contains answers to commonly asked q...
+learn.microsoft.com
+Presnosť
+Nízka (1–5°)
+Stredná (0.5–1°)
+Vysoká (< 0.1°)
+Dáta
+Senzory smartfónu
+Telematické terminály
+Profesionálne IMU senzory
+10
+opengl-tutorial.org
+Tutorial 7: Model Loading
+
+
+
+Tutorial 7 : Model loading
+Free tutorials for modern Opengl (3.3 and later) in C/C++
+What is a Telematics Control Unit? (TCU) |...
+Server a analýza - Na serveri prebieha hodnotenie rizík, výpočet alarmov a interpretácia surových údajov. Bez tohto kroku by čísla zostali len číslami.
+opengl-tutorial.org
+Learn what telematics control units are, how they...
+Frekvencia
+10–60 Hz
+0.1–1 Hz
+100–1000 Hz
+radius.com
+Telematická jednotka - Zabezpečuje zber, predspracovanie a prenos údajov. Pri problémoch s pripojením musí uchovávať dáta lokálne, aby sa nestratili dôležité informácie o náklonoch alebo incidente.
+11
+MB Softworks
+OBJ Model Loader – OpenGL 3 Tutorial
+
+
+
+15.) OBJ Model Loader - OpenGL 3 - Tutorials -...
+Vizualizácia
+Inclinometer, grafy
+Widgety na mape
+3D model + video
+Megabyte Softworks - a place where you can find OpenGL program...
+mbsoftworks.sk
+Náklady
+Zadarmo
+Predplatné
+€500–2000
+12
+learnopengl.com
+Transformations
+
+
+
+
+
+Výhody
+Jednoduchosť, dostupnosť
+Škálovateľnosť
+Presnosť, pokročilá analýza
+LearnOpenGL - Transformations
+Kvalita a synchronizácia dát: Údaje z IMU a GPS môžu prichádzať s rôznou frekvenciou a oneskorením. Vyžaduje sa korelácia a „spájanie“.
+Zašumenosť dát: Vibrácie motora a nerovnosti vozovky vytvárajú šum, ktorý je nutné filtrovať (napr. Kalmanovým filtrom). 
+Dispečeri – monitorovanie vozového parku
+Vodiči – spätná väzba o jazde
+Vedúci – analytika a správy
+Údaje: IMU senzory, CAN zbernica
+Platformy: Web + mobilné
+Zameranie: Jednoduchosť vizualizácie zložitých dát
+Learn OpenGL . com provides good and clear modern 3.3+ OpenGL...
+Používatelia systému - Dispečer potrebuje okamžitú orientáciu, analytik zasa historické dáta na vyšetrovanie udalostí. Obaja nechcú míňať čas interpretáciou čísel.
+learnopengl.com
+Náš produkt – vizualizácia náklonov: Cieľom je znížiť kognitívnu záťaž dispečera a umožniť rýchlejšie reakcie. 3D model, inklinometer a história udalostí poskytujú kontext, ktorý samotné alarmy neponúkajú.
+Nevýhody
+Nedostatočná presnosť
+Zložité rozhranie
+Cena, zložitosť
+13
+songho.ca
+OpenGL Transformations
+
+
+
+OpenGL Transformation
+OpenGL transform pipeline and matrix
+songho.ca
+Analýza troch aplikácií ukazuje jasnú špecializáciu podľa používateľov:  • Physics Toolbox — jednoduchosť pre vzdelávanie  • Wialon — funkčnosť pre biznis  • RaceTechnology — presnosť pre profesionálov
+Záver: Univerzálne riešenie neexistuje. Úspech produktu závisí od presného určenia cieľovej skupiny a jej potrieb.
+Odporúčanie: Vytvoriť adaptívne rozhranie, ktoré poskytuje:  • Jednoduchý režim pre začiatočníkov  • Rozšírené funkcie pre expertov
+To umožní osloviť rôzne skupiny používateľov v jednom systéme.
+14
+learnopengl.com
+Basic Lighting
+
+
+
+
+LearnOpenGL - Basic Lighting
+Synchronizing MEMS IMUs with GPS in Au...
+Vytvoriť intuitívny systém vizualizácie náklonu dopravných prostriedkov
+• Bezpečnosť prostredníctvom zrozumiteľnej vizualizácie
+• Reálny čas + historické údaje
+• Pre dispečerov a vodičov
+Learn OpenGL . com provides good and clear modern 3.3+ OpenGL...
+Guest columnist Mark Looney on how enhanced p...
+https:​​/​/www​.mdpi​.com​/1424​-8220​/23​/2​/872
+1.	Farebná indikácia stavov
+2.	Upozornenia na kritický náklon
+3.	Adaptívne rozhrania
+4.	Základné reportovanie
+
+learnopengl.com
+insidegnss.com
+15
+learnopengl.com
+Physically Based Lighting
+
+
+
+LearnOpenGL - Lighting
+Learn OpenGL . com provides good and clear modern 3.3+ OpenGL...
+learnopengl.com
+Vplyv magnetických polí: Magnetometer môže byť skreslený v blízkosti veľkých kovových objektov alebo elektrických vedení.
+Nízka frekvencia odosielania: V bežnej telematike sa údaje môžu odosielať raz za niekoľko sekúnd kvôli úspore dát. To komplikuje presnú vizualizáciu v reálnom čase.
+Learn more about magnetometer models and HSI calibrati...
+https:​​/​/www​.mdpi​.com​/2032​-6653​/15​/3​/88
+A magnetometer is a sensor used to measure the strength and direc...
+vectornav.com
